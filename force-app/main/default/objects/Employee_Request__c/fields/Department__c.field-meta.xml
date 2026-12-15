@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Department__c</fullName>
+    <label>Department</label>
+    <type>Picklist</type>
+    <required>false</required>
+    <description>Drives department-based routing/notification for the request.</description>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sales</fullName>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Finance</fullName>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>HR</fullName>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>IT</fullName>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Operations</fullName>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Marketing</fullName>
+                <default>false</default>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
