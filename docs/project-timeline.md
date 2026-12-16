@@ -5,41 +5,39 @@
 | | |
 |---|---|
 | **Total budget** | 50 hours |
-| **Spent so far** | ~28.5 hours (57% of total) |
-| **Remaining** | ~21.5 hours |
+| **Spent so far** | ~46 hours (92% of total) |
+| **Remaining** | ~4 hours |
 | **Internal target** | Fri 2026-12-18 |
-| **Commit to manager** | Mon 2026-12-21 (one buffer day kept on top of the internal target) |
+| **Commit to manager** | Mon 2026-12-21 (one buffer day kept on top of the internal target, skipping the weekend) |
 
 This is a **client demo, not a full-fledged project** — happy-path build only, no error handling beyond what's listed, no end-of-project documents or scripts (no user guide, no handover doc, no written demo script, no reset-to-clean-state procedure).
 
-**Deviation from the original 50h plan:** that plan assumed `force-app/` was still an empty scaffold. Since then, Phase 2's `Employee_Request__c` object build (3h line item) was actually completed — object, 9 fields, page layout, list view, tab, and a permission set, all deployed and verified. That 3h is credited as spent, which moves the internal target up one day (Fri 2026-12-18 instead of the original Mon 2026-12-21 projection) — the extra day is kept as added buffer on the manager-facing date rather than pulled in.
+**Deviation from the original 50h plan:** that plan assumed `force-app/` was still an empty scaffold. Since then, Phase 2's `Employee_Request__c` object build (3h line item) was actually completed early, offset by a scope change on Workflow 4: after review, Daily Status Update was upgraded from a 2h "reuse the Task object" build into a dedicated `Daily_Status_Update__c` object (11 fields, Employee lookup, per-day dedupe logic, plus a stretch "Flows in Slack" screen-flow build) — a deliberate decision, not scope creep, but it cost ~5h against a 2h budget. The 3h overrun is absorbed from the project's 4h contingency, leaving ~1h of buffer instead of 4h. Total project hours stay at 50h.
 
 ## The hours table
 
 | # | Phase | What's in it | Hours | Status |
 |---|---|---|---:|---|
 | 1 | Analysis & setup | BRD study, org/CLI verification, connection proving | **8** | ✅ Done |
-| 2 | Workspace & data foundation | ~~10 Slack channels (1.5)~~ ✅ done · demo personas (2) — some created, not all 7 yet · ~~`Employee_Request__c` object + fields + layout (3)~~ ✅ done · demo data (2) — partially covered by test records + 4 seed Leads · small sample files (1.5) | **10** (6 done / 4 left) | 🔶 In progress |
-| 3 | Workflow automation | ~~WF1 Employee Request (5)~~ ✅ done & verified (Slack + Salesforce intake) · ~~WF2 Task Assignment (4)~~ ✅ done & verified (standalone + record-linked, Email lookup, contains-match + link-not-found warning) · ~~WF3 Approval Request (5)~~ ✅ done & verified (native Approve-in-Slack confirmed working) · WF4 Daily Status Update (2) | **16** (14 done / 2 left) | 🔶 Nearly done |
-| 4 | Record collaboration & notifications | Slack panel on Opportunity/Case layouts (2) · Sales Cloud for Slack deal/lead alerts (2) · notification delivery settings (1) | **5** | ⬜ Not started |
-| 5 | Native Slack scenarios | ~~Native record search~~ ✅ verified earlier · seeded conversations — threads, @mentions, reactions, pins, bookmarks | **4** (0.5 done / 3.5 left) | 🔶 Barely started |
+| 2 | Workspace & data foundation | ~~10 Slack channels (1.5)~~ ✅ done · ~~demo personas (2)~~ ✅ done · ~~`Employee_Request__c` object + fields + layout (3)~~ ✅ done · ~~demo data (2)~~ ✅ done · ~~small sample files (1.5)~~ ✅ done (3 files uploaded, attached to Opportunity/Lead records, ready for Phase 5 Slack sharing) | **10** | ✅ Done |
+| 3 | Workflow automation | ~~WF1 Employee Request (5)~~ ✅ done & verified · ~~WF2 Task Assignment (4)~~ ✅ done & verified · ~~WF3 Approval Request (5)~~ ✅ done & verified, incl. decision-to-requester confirmed live (ER-0006: native "Salesforce for Slack" app DM'd the requester "Approval request for the employee request is approved" — no extra build needed) · WF4 Daily Status Update ✅ fully done & verified, incl. daily reminder (scheduled Workflow Builder trigger → "Daily Status Reminder" posts to #general with a "Submit Daily Update" button that opens the form workflow — tested live) | **19 actual** (budgeted 16, +3h via scope change) | ✅ Done |
+| 4 | Record collaboration & notifications | ~~Slack panel on Opportunity/Case/Account/Contact layouts (2)~~ ✅ done & verified (tested on Account "United Oil & Gas Corp.", Opportunity "GenePoint Lab Generators", Contact "Aisha Rahman" — live channel panel working) · ~~Sales Cloud for Slack deal/lead alerts (2)~~ ✅ done & verified (via Sales Elevate — "New Deal to Watch" alert firing live in #deals-to-watch) · ~~notification delivery settings (1)~~ ✅ done & verified (Salesforce Notifications toggle on, bell confirmed firing) | **5** | ✅ Done |
+| 5 | Native Slack scenarios | ~~Native record search~~ ✅ verified earlier · ~~seeded conversations~~ ✅ done (file shared in #sales-team, thread reply, @mention, reaction, pinned message all seeded) | **4** | ✅ Done |
 | 6 | Testing & fixes | Run the 7-case test sheet in the tracker, fix what breaks | **3** | ⬜ Not started |
-| | **Spent so far** (Phase 1 + partial 2, 3, 5) | | **~28.5** | |
-| | **Core remaining** | | **~17.5** | |
-| | **Contingency** | ~10%, untouched so far | **4** | |
-| | **Remaining / Total** | | **~21.5 / 50** | |
+| | **Spent so far** (Phase 1–5 done) | | **~46** | |
+| | **Core remaining** (Phase 6) | | **~3** | |
+| | **Contingency** | 3h consumed by the WF4 scope change | **1** | |
+| | **Remaining / Total** | | **~4 / 50** | |
 
-**Dates at 8 h/day, Mon–Fri from Mon 2026-12-14 (today):**
+**Dates at 8 h/day starting Wed 2026-12-16 (Tue 12-15 fully consumed by Phase 3), ~16.5h remaining:**
 
-| Day | Hours done | Cumulative |
+| Day | Hours planned | Cumulative |
 |---|---:|---:|
-| Mon 12-14 | 8 | 8 |
-| Tue 12-15 | 8 | 16 |
-| Wed 12-16 | 8 | 24 |
-| Thu 12-17 | 8 | 32 |
-| Fri 12-18 | 7 | 39 (remaining complete) |
+| Wed 12-16 | 8 | 8 |
+| Thu 12-17 | 8 | 16 |
+| Fri 12-18 | 0.5 | 16.5 (remaining complete) |
 
-Internal target: **Fri 2026-12-18**. Manager commitment stays **Mon 2026-12-21** as external buffer.
+Internal target: **Fri 2026-12-18**. Manager commitment: **Mon 2026-12-21** as external buffer (skips the weekend).
 
 ## How it works
 

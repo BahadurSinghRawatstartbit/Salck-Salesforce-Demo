@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>Employee_Request_Decision</customNotifTypeName>
+    <desktop>true</desktop>
+    <mobile>true</mobile>
+    <description>Notifies the requester directly when their Employee Request is approved or rejected, regardless of whether they are also a configured approver.</description>
+    <masterLabel>Employee Request Decision</masterLabel>
+</CustomNotificationType>

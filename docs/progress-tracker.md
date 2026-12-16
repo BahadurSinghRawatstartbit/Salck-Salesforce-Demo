@@ -21,7 +21,7 @@
 | Manager assigns a task | Task created and assigned | | Not run |
 | Manager rejects an expense | Rejected status updated | | Not run |
 | Employee submits daily update | Update collected | | Not run |
-| Daily digest is generated | Message appears in channel | | Not run |
+| Daily digest is generated | Message appears in channel | Each Daily Status Update submission posts full detail directly into #management in real time (Employee, Work Status, Today's Work Completed, Pending Work, Next Day Plan, Blockers, save confirmation) — satisfies the literal BRD line "Updates are collected in a designated channel." No separate aggregate/summary flow is required by the BRD; the "digest" wording came from the older 10-day plan draft, not the actual requirement doc. | Passed |
 | Salesforce record search | Matching records returned | | Not run |
 | File shared in Slack | Team can access file | | Not run |
 
