@@ -81,13 +81,13 @@ The original [progress-tracker.md](progress-tracker.md) 10-day/80-hour plan is c
 ## Added after Phase 6 (reports, dashboards, task reminder in Slack)
 
 - **Reports and dashboards:** 20 summary reports (all grouped, each with a chart) in folder "Slack Demo Reports", and 2 dashboards with 10 components each in "Slack Demo Dashboards": *Sales and Support Overview* and *HR, Operations and Productivity*. Source: `force-app/main/default/reports/` and `dashboards/`. Every report was run through the API and returns grouped data.
-- **Task reminder in Slack:** `Get_Overdue_Tasks_Summary` flow plus a Slack Workflow Builder workflow ("Task Due Summary": scheduled message with a button, then Run a Flow, then post `FinalSummary`). Slack requires one button click before the Run a Flow step, so it is not fully silent.
+- **Task reminder in Slack:** `Get_Overdue_Tasks_Summary` flow plus a Slack Workflow Builder workflow ("Task Due Summary": scheduled message with a button, then Run a Flow, then post `FinalSummary`). Slack requires one button click before the Run a Flow step, so it is not fully silent. Confirmed working: the real overdue-task list posts in Slack. Remove the debug step 4 (it also prints the flow name, run ID and timestamps) and post to `#hr-and-admin` only.
 - **Known data issue:** ER-0029 (100,000,000) and ER-0002 (10,000,000) are very large Expense amounts that dwarf the spend-by-department chart. Left unchanged; edit before presenting.
 - **Known report gap:** the two Task reports return 28 of 33 tasks. The 5 Completed tasks do not appear in the Activity report type and the cause was not found.
 
-## Documented limitation: dashboard snapshots into Slack (CRM Analytics app)
+## Dashboard snapshots into Slack (CRM Analytics app): working
 
-Sharing a dashboard into Slack through the "CRM Analytics" app fails with "problem with capturing the image". Tried without success: adding Reports and Dashboards tabs to the users' default app (their default was "Automation", which had neither tab), switching to the Sales app, and setting each dashboard to "View as: Me". The org has no CRM Analytics licence (Analytics Cloud Builder and Explorer: 0 licences, Disabled), which is the most likely cause but was not confirmed from Salesforce logs. **Demo workaround:** paste the dashboard's Salesforce URL into a channel and let the Salesforce app unfurl it.
+The "CRM Analytics" Slack app posts a snapshot image of a Lightning dashboard (confirmed with "HR, Operations and Productivity", showing all components). It first failed with "problem with capturing the image". Changes made while troubleshooting: Reports and Dashboards tabs available in the users' default app (it was "Automation", which has neither tab; one user's default is now "Generic Slack - SF demo"), and the dashboards' "View as" set to a named person. It was **not** a licensing block: the org has no CRM Analytics licence (Analytics Cloud Builder and Explorer: 0, Disabled) and the snapshot works regardless. The exact fix was not isolated; the likely cause is that each user has to connect their own account to the CRM Analytics app and have the Reports and Dashboards tabs in their app.
 
 ## Noted, not in scope
 
