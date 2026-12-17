@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | **Total budget** | 50 hours |
-| **Spent so far** | ~46 hours (92% of total) |
-| **Remaining** | ~4 hours |
+| **Spent so far** | ~49 hours (98% of total) |
+| **Remaining** | ~0–1 hours |
 | **Internal target** | Fri 2026-12-18 |
 | **Commit to manager** | Mon 2026-12-21 (one buffer day kept on top of the internal target, skipping the weekend) |
 
@@ -23,11 +23,11 @@ This is a **client demo, not a full-fledged project** — happy-path build only,
 | 3 | Workflow automation | ~~WF1 Employee Request (5)~~ ✅ done & verified · ~~WF2 Task Assignment (4)~~ ✅ done & verified · ~~WF3 Approval Request (5)~~ ✅ done & verified, incl. decision-to-requester confirmed live (ER-0006: native "Salesforce for Slack" app DM'd the requester "Approval request for the employee request is approved" — no extra build needed) · WF4 Daily Status Update ✅ fully done & verified, incl. daily reminder (scheduled Workflow Builder trigger → "Daily Status Reminder" posts to #general with a "Submit Daily Update" button that opens the form workflow — tested live) | **19 actual** (budgeted 16, +3h via scope change) | ✅ Done |
 | 4 | Record collaboration & notifications | ~~Slack panel on Opportunity/Case/Account/Contact layouts (2)~~ ✅ done & verified (tested on Account "United Oil & Gas Corp.", Opportunity "GenePoint Lab Generators", Contact "Aisha Rahman" — live channel panel working) · ~~Sales Cloud for Slack deal/lead alerts (2)~~ ✅ done & verified (via Sales Elevate — "New Deal to Watch" alert firing live in #deals-to-watch) · ~~notification delivery settings (1)~~ ✅ done & verified (Salesforce Notifications toggle on, bell confirmed firing) | **5** | ✅ Done |
 | 5 | Native Slack scenarios | ~~Native record search~~ ✅ verified earlier · ~~seeded conversations~~ ✅ done (file shared in #sales-team, thread reply, @mention, reaction, pinned message all seeded) | **4** | ✅ Done |
-| 6 | Testing & fixes | Run the 7-case test sheet in the tracker, fix what breaks | **3** | ⬜ Not started |
-| | **Spent so far** (Phase 1–5 done) | | **~46** | |
-| | **Core remaining** (Phase 6) | | **~3** | |
-| | **Contingency** | 3h consumed by the WF4 scope change | **1** | |
-| | **Remaining / Total** | | **~4 / 50** | |
+| 6 | Testing & fixes | ~~Run the 7-case test sheet in the tracker~~ ✅ done — all 7 cases passed (see `progress-tracker.md`); plus two extra fixes built along the way: (1) `Notify_Employee_Request_Decision` flow + Custom Notification Type, guaranteeing the requester a Salesforce bell/mobile notification on both Approve and Reject outcomes, and (2) `Task_Due_Reminder` scheduled flow + Custom Notification Type, closing BRD 4.8's "Task-related reminders" / "Follow-up reminders" line — confirmed live, reminders delivered to both test users' bells for their open overdue tasks | **3** | ✅ Done |
+| | **Spent so far** (Phase 1–6 done) | | **~49** | |
+| | **Core remaining** | | **0** | |
+| | **Contingency** | 3h consumed by the WF4 scope change; ~1h more consumed chasing the Slack-side decision-notification licensing wall | **0** | |
+| | **Remaining / Total** | | **~0–1 / 50** | |
 
 **Dates at 8 h/day starting Wed 2026-12-16 (Tue 12-15 fully consumed by Phase 3), ~16.5h remaining:**
 
@@ -77,6 +77,17 @@ The original [progress-tracker.md](progress-tracker.md) 10-day/80-hour plan is c
 - Day 8 (native Slack polish) → Phase 5
 - Day 9 (testing) → Phase 6
 - **Day 10 (final presentation prep, dry run, sign-off, rehearsal) is dropped entirely** — out of scope per this plan's scope decision.
+
+## Added after Phase 6 (reports, dashboards, task reminder in Slack)
+
+- **Reports and dashboards:** 20 summary reports (all grouped, each with a chart) in folder "Slack Demo Reports", and 2 dashboards with 10 components each in "Slack Demo Dashboards": *Sales and Support Overview* and *HR, Operations and Productivity*. Source: `force-app/main/default/reports/` and `dashboards/`. Every report was run through the API and returns grouped data.
+- **Task reminder in Slack:** `Get_Overdue_Tasks_Summary` flow plus a Slack Workflow Builder workflow ("Task Due Summary": scheduled message with a button, then Run a Flow, then post `FinalSummary`). Slack requires one button click before the Run a Flow step, so it is not fully silent.
+- **Known data issue:** ER-0029 (100,000,000) and ER-0002 (10,000,000) are very large Expense amounts that dwarf the spend-by-department chart. Left unchanged; edit before presenting.
+- **Known report gap:** the two Task reports return 28 of 33 tasks. The 5 Completed tasks do not appear in the Activity report type and the cause was not found.
+
+## Documented limitation: dashboard snapshots into Slack (CRM Analytics app)
+
+Sharing a dashboard into Slack through the "CRM Analytics" app fails with "problem with capturing the image". Tried without success: adding Reports and Dashboards tabs to the users' default app (their default was "Automation", which had neither tab), switching to the Sales app, and setting each dashboard to "View as: Me". The org has no CRM Analytics licence (Analytics Cloud Builder and Explorer: 0 licences, Disabled), which is the most likely cause but was not confirmed from Salesforce logs. **Demo workaround:** paste the dashboard's Salesforce URL into a channel and let the Salesforce app unfurl it.
 
 ## Noted, not in scope
 

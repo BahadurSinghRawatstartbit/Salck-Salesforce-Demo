@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>Task_Due_Reminder</customNotifTypeName>
+    <desktop>true</desktop>
+    <mobile>true</mobile>
+    <description>Reminds a Task's owner that a still-open task is due today or overdue. Fired daily by the Task_Due_Reminder scheduled flow.</description>
+    <masterLabel>Task Due Reminder</masterLabel>
+</CustomNotificationType>

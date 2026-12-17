@@ -3,27 +3,41 @@
 ## 10-Day Checklist
 
 - [x] **Day 1** — Requirement analysis & environment setup
-- [ ] **Day 2** — Native Slack-Salesforce connection, 10 channels, personas, `Employee_Request__c`
-- [ ] **Day 3** — Demo data + Salesforce record collaboration/alerts
-- [ ] **Day 4** — Employee Request workflow
-- [ ] **Day 5** — Task Assignment workflow
-- [ ] **Day 6** — Approval Management
-- [ ] **Day 7** — Daily Status Update
-- [ ] **Day 8** — Native Slack features & demo enhancement
-- [ ] **Day 9** — Testing and bug fixing
-- [ ] **Day 10** — Final presentation preparation
+- [x] **Day 2** — Native Slack-Salesforce connection, 10 channels, personas, `Employee_Request__c`
+- [x] **Day 3** — Demo data + Salesforce record collaboration/alerts (mapped to Phase 4 in the 50h plan)
+- [x] **Day 4** — Employee Request workflow
+- [x] **Day 5** — Task Assignment workflow
+- [x] **Day 6** — Approval Management
+- [x] **Day 7** — Daily Status Update
+- [x] **Day 8** — Native Slack features & demo enhancement (mapped to Phase 5)
+- [x] **Day 9** — Testing and bug fixing (mapped to Phase 6 — 7-case test sheet below, all passed)
+- [ ] **Day 10** — Final presentation preparation — dropped from scope per the 50h plan; see `project-timeline.md`'s "Cross-check against the 10-day plan" note
 
 ## Test Execution Sheet
 
 | Test Case | Expected Result | Actual Result | Status |
 |---|---|---|---|
-| Employee submits leave request | Salesforce request created | | Not run |
-| Manager assigns a task | Task created and assigned | | Not run |
-| Manager rejects an expense | Rejected status updated | | Not run |
-| Employee submits daily update | Update collected | | Not run |
+| Employee submits leave request | Salesforce request created | Confirmed — ER-0025 (Request_Type__c = Leave, Status__c = Submitted) created via the Slack intake flow, auto-entered the approval process on creation as designed. | Passed |
+| Manager assigns a task | Task created and assigned | Confirmed — Task "Email" (00TQy00000GFNPzMAP) created with Owner = deep test slack, linked to Account via WhatId, Status = In Progress, ActivityDate set from the Slack form's due-date field. | Passed |
+| Manager rejects an expense | Rejected status updated | Confirmed on ER-0024 (Rejected) and separately re-tested as Approved. Requester is guaranteed a native Salesforce bell + mobile push notification either way, via a Record-Triggered Flow (`Notify_Employee_Request_Decision`) that fires a Custom Notification Type (`Employee_Request_Decision`) targeted at `CreatedById`. **Slack-side delivery of this specific notification was attempted and hit a confirmed licensing wall**: Salesforce's own deploy error states the `sendNotification` action type (needed for Slack-targeted Custom Notifications) is unavailable — "verify that it's available and that you have the permissions and licenses required to use it." Accepted as a documented native limitation, not a bug; the pre-existing native "Salesforce for Slack" approval card still posts decision-status messages into the approver's own Slack session as before. | Passed (Salesforce channel); Slack channel blocked by licensing |
+| Employee submits daily update | Update collected | Confirmed — DSU-0004 through DSU-0007 created via Slack (both the Workflow Builder form and the "Flows in Slack" screen flow path), with correct Employee__c linkage after the submitter-email mapping fix, and per-day dedupe logic verified on resubmission. | Passed |
 | Daily digest is generated | Message appears in channel | Each Daily Status Update submission posts full detail directly into #management in real time (Employee, Work Status, Today's Work Completed, Pending Work, Next Day Plan, Blockers, save confirmation) — satisfies the literal BRD line "Updates are collected in a designated channel." No separate aggregate/summary flow is required by the BRD; the "digest" wording came from the older 10-day plan draft, not the actual requirement doc. | Passed |
-| Salesforce record search | Matching records returned | | Not run |
-| File shared in Slack | Team can access file | | Not run |
+| Salesforce record search | Matching records returned | Confirmed earlier — native Salesforce record search from Slack returns matching records (e.g. "United Oil" search returning the Account and its related Opportunities). | Passed |
+| File shared in Slack | Team can access file | Confirmed — "Proposal - United Oil Office Portable Generators" downloaded from its Salesforce Opportunity and uploaded into #sales-team, with a thread reply, @mention, reaction, and pin also seeded for Phase 5. | Passed |
+| Task-related / follow-up reminders | Owner reminded of still-open overdue tasks | Confirmed — `Task_Due_Reminder` scheduled flow (daily, 8 AM) found 8 open overdue/due-today Tasks across both test users and sent each owner a native bell reminder via Debug run. Closes BRD 4.8's "Task-related reminders"/"Follow-up reminders" line, which was missed in the original 50h plan. | Passed |
+| Reports and dashboards | 2 dashboards, 10 components each, grouped reports | Confirmed: 20 grouped reports and 2 dashboards deployed; all 20 reports run and return grouped data. Two Task reports show 28 of 33 tasks (Completed tasks missing from the Activity report type, cause not found). | Passed, with one known gap |
+| Dashboard snapshot shared into Slack | Image appears in channel | Fails with "problem with capturing the image" from the CRM Analytics app. Default-app tabs fixed and "View as: Me" set, still fails. No CRM Analytics licence in the org (0, Disabled). Workaround: paste the dashboard URL so Salesforce unfurls it. | Blocked by licensing |
+
+## Final pre-demo spot-checks (native Slack capabilities, never built — just confirm they work before presenting)
+
+These need no configuration; they're core Slack features. Run each once so there are no surprises live in front of a client:
+
+- [ ] Edit a message, then delete a message (any test message in any channel)
+- [ ] Paste an external link (not an uploaded file) into a channel and confirm it unfurls/previews
+- [ ] Upload a real PDF, image, or Office file (not `.txt`) into a channel
+- [ ] Use Slack's own search bar to find a past message by keyword, and the previously shared file by name
+- [ ] Reply in-thread under a task-assignment message to simulate a "progress update"
+- [ ] (Optional) Walk through the full cross-department narrative once end-to-end: `#sales-team` → `#operations` → `#project-management` → `#management`
 
 ---
 
